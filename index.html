@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Suzy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@300;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+            --accent-pink: #ff8fa3;
+            --deep-text: #544a52;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.7);
+        }
+
+        * { box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg-gradient);
+            color: var(--deep-text);
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- FLOATING BOKEH BACKGROUND --- */
+        .bokeh-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; overflow: hidden; pointer-events: none;
+        }
+        .bokeh {
+            position: absolute; width: 100px; height: 100px;
+            background: rgba(255, 143, 163, 0.3);
+            border-radius: 50%; filter: blur(20px);
+            animation: float 20s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-100px) translateX(50px) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.5; }
+        }
+
+        /* --- SECTIONS & CARDS --- */
+        .section {
+            min-height: 100vh; width: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 20px;
+            transition: all 0.8s ease-in-out;
+        }
+        .hidden { display: none; opacity: 0; transform: translateY(20px); }
+        .active { display: flex; opacity: 1; transform: translateY(0); }
+
+        .glass-card {
+            background: var(--glass-bg); backdrop-filter: blur(15px);
+            border: 2px solid var(--glass-border);
+            padding: 40px; border-radius: 30px;
+            text-align: center; max-width: 600px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4.5rem; color: var(--accent-pink); margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(255,255,255,0.8); }
+        p { font-size: 1.3rem; line-height: 1.8; margin-bottom: 20px; font-weight: 600; }
+
+        /* --- ENVELOPE --- */
+        .envelope-wrapper { perspective: 1000px; cursor: pointer; margin: 40px auto; }
+        .envelope {
+            width: 280px; height: 180px; background: var(--accent-pink);
+            position: relative; border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 30px rgba(255, 143, 163, 0.4);
+            display: flex; justify-content: center; z-index: 2; transition: 0.5s;
+        }
+        .envelope:hover { transform: translateY(-5px); }
+        .flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-top: 100px solid #ff758f; transform-origin: top; transition: 0.8s ease-in-out; z-index: 4;
+        }
+        .pocket {
+            position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+            border-left: 140px solid transparent; border-right: 140px solid transparent;
+            border-bottom: 90px solid #ff9eb0; z-index: 3;
+        }
+        .letter {
+            position: absolute; top: 10px; left: 20px; right: 20px; height: 160px;
+            background: white; z-index: 1; transition: 1s ease-in-out;
+            padding: 20px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--accent-pink);
+            box-shadow: 0 -5px 10px rgba(0,0,0,0.1);
+        }
+        /* Open State */
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 0; }
+        .envelope-wrapper.open .letter { transform: translateY(-150px); z-index: 5; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 15px 50px; border-radius: 50px; border: none;
+            background: linear-gradient(45deg, var(--accent-pink), #ffc2d1);
+            color: white; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.2rem;
+            cursor: pointer; margin-top: 20px; transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 143, 163, 0.3);
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 143, 163, 0.5); }
+        
+        .choice-container { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+        .btn-no { background: #d1d1d1; position: relative; transition: 0.1s; box-shadow: none; color: #666; }
+
+        /* --- FINAL PAGE --- */
+        .heart-beat { font-size: 5rem; animation: beat 1.5s infinite ease-in-out; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); filter: drop-shadow(0 0 10px var(--accent-pink)); } }
+    </style>
+</head>
+<body>
+
+    <div class="bokeh-container">
+        <div class="bokeh" style="top: 10%; left: 20%; animation-duration: 25s;"></div>
+        <div class="bokeh" style="top: 70%; left: 80%; animation-duration: 18s; background: rgba(172, 224, 249, 0.3);"></div>
+        <div class="bokeh" style="top: 40%; left: 50%; animation-duration: 22s; scale: 1.5;"></div>
+    </div>
+
+    <div id="page1" class="section active">
+        <div class="glass-card">
+            <h1>Dearest Suzy</h1>
+            <p>
+                I'm writing this here because sometimes words get stuck when I look at you.
+            </p>
+            <p>
+                Do you remember when I was struggling? When I lost my confidence and felt invisible?
+            </p>
+            <div style="font-size: 4rem; margin: 20px;">✨🦋✨</div>
+            <p>
+                You saw me. You supported me. You helped me find my voice again.
+            </p>
+            <button class="btn" onclick="nextPage(1, 2)">Continue...</button>
+        </div>
+    </div>
+
+    <div id="page2" class="section hidden">
+        <div class="glass-card">
+            <h1>Something Blossomed</h1>
+            <p>
+                Somewhere between your kindness and our conversations, my gratitude turned into something beautiful.
+            </p>
+            <p>
+                I have something important to tell you, hidden inside this note. <br>
+                <strong>I'm scared to open it... will you do it for me?</strong>
+            </p>
+
+            <div class="envelope-wrapper" onclick="openLetter()">
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter">I Like You, Suzy. ❤️</div>
+                </div>
+            </div>
+
+            <button id="next-btn-2" class="btn" style="opacity:0; pointer-events:none; transition: 0.5s;" onclick="nextPage(2, 3)">Wait... really?</button>
+        </div>
+    </div>
+
+    <div id="page3" class="section hidden">
+        <div class="glass-card">
+            <div class="heart-beat">❤️</div>
+            <h1>I Really Do.</h1>
+            <p>
+                Lohith isn't just grateful to you. Lohith cares about you deeply.
+            </p>
+            <p>
+                You make me feel safe, happy, and confident just by being you. I know we are friends, but my heart wanted you to know.
+            </p>
+            <h3 style="font-family: 'Nunito'; margin-top: 30px;">Can I take you out for coffee sometime?</h3>
+            
+            <div class="choice-container">
+                <button class="btn" onclick="sheSaidYes()">Yes, I'd love that 🥰</button>
+                <button class="btn btn-no" id="no-btn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextPage(current, next) {
+            document.getElementById('page' + current).classList.remove('active');
+            document.getElementById('page' + current).classList.add('hidden');
+            
+            setTimeout(() => {
+                const nextPage = document.getElementById('page' + next);
+                nextPage.classList.remove('hidden');
+                nextPage.classList.add('active');
+            }, 500);
+        }
+
+        function openLetter() {
+            const env = document.querySelector('.envelope-wrapper');
+            if(!env.classList.contains('open')) {
+                env.classList.add('open');
+                setTimeout(() => {
+                    const btn = document.getElementById('next-btn-2');
+                    btn.style.opacity = '1';
+                    btn.style.pointerEvents = 'all';
+                    createPetals();
+                }, 1000);
+            }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            const x = (Math.random() - 0.5) * 250;
+            const y = (Math.random() - 0.5) * 250;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function sheSaidYes() {
+            document.body.innerHTML = `
+                <div style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column; text-align:center; color: var(--deep-text);">
+                    <h1 style="font-size:6rem; margin:0;">💖</h1>
+                    <h1>You just made my year.</h1>
+                    <p style="font-size:1.5rem;">I'll message you right now, Suzy.</p>
+                </div>
+            `;
+            setInterval(createPetals, 300);
+        }
+
+        function createPetals() {
+            const petal = document.createElement('div');
+            petal.style.width = '15px'; petal.style.height = '15px';
+            petal.style.background = 'var(--accent-pink)';
+            petal.style.position = 'fixed'; petal.style.top = '-20px';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.borderRadius = '50% 0 50% 0'; petal.style.opacity = '0.6';
+            petal.style.zIndex = '999';
+            document.body.appendChild(petal);
+
+            petal.animate([
+                { transform: `translateY(0) rotate(0deg)`, opacity: 0.8 },
+                { transform: `translateY(100vh) rotate(360deg) translateX(${Math.random()*200-100}px)`, opacity: 0 }
+            ], { duration: 4000 + Math.random() * 3000, easing: 'linear' });
+
+            setTimeout(() => petal.remove(), 7000);
+        }
+    </script>
+</body>
+                              </html>
+                              
